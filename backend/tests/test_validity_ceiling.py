@@ -34,7 +34,7 @@ VALIDITY_MODULES = [
 
 
 def test_the_ceiling_is_where_it_has_always_been():
-    assert (MIN_VALIDITY_DAYS, MAX_VALIDITY_DAYS) == (1, 3650)
+    assert (MIN_VALIDITY_DAYS, MAX_VALIDITY_DAYS) == (1, 18250)
 
 
 @pytest.mark.parametrize('value,expected', [
@@ -60,8 +60,8 @@ def test_what_counts_as_a_day_count(value, expected):
 
 
 def test_range_check_is_separate_from_shape():
-    assert validity_days_in_range(1) and validity_days_in_range(3650)
-    assert not validity_days_in_range(0) and not validity_days_in_range(3651)
+    assert validity_days_in_range(1) and validity_days_in_range(18250)
+    assert not validity_days_in_range(0) and not validity_days_in_range(18251)
 
 
 @pytest.mark.parametrize('module', VALIDITY_MODULES)
@@ -71,7 +71,7 @@ def test_no_issuance_path_spells_the_ceiling_itself(module):
     offenders = [
         f'{module}:{n}: {line.strip()[:80]}'
         for n, line in enumerate(source.splitlines(), 1)
-        if '3650' in line
+        if '18250' in line
     ]
     assert offenders == [], 'import it from utils.validity: ' + '; '.join(offenders)
 
@@ -83,7 +83,7 @@ def test_a_boolean_is_refused_at_the_certificate_door(auth_client, create_ca):
         'cert_type': 'server', 'validity_days': True,
     })
     assert response.status_code == 400
-    assert response.get_json()['message'] == 'validity_days must be an integer (1..3650)'
+    assert response.get_json()['message'] == 'validity_days must be an integer (1..18250)'
 
 
 def test_a_boolean_is_refused_at_the_csr_signing_door(auth_client, create_ca):
@@ -109,9 +109,9 @@ def test_a_boolean_is_refused_at_the_mtls_door():
 
 
 @pytest.mark.parametrize('value,expected_message', [
-    (5000, 'validity_days must be between 1 and 3650'),
-    (0, 'validity_days must be between 1 and 3650'),
-    ('thirty', 'validity_days must be an integer (1..3650)'),
+    (18251, 'validity_days must be between 1 and 18250'),
+    (0, 'validity_days must be between 1 and 18250'),
+    ('thirty', 'validity_days must be an integer (1..18250)'),
 ])
 def test_the_certificate_doors_wording_is_unchanged(
     auth_client, create_ca, value, expected_message

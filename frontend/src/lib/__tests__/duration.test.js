@@ -38,8 +38,8 @@ describe('durationProblem', () => {
   it('refuses zero, an unreadable amount, and beyond the ceiling', () => {
     expect(durationProblem(d(0, 'days'))).toBe('invalid')
     expect(durationProblem(d('', 'days'))).toBe('invalid')
-    expect(durationProblem(d(3651, 'days'))).toBe('tooLong')
-    expect(durationProblem(d(3650, 'days'))).toBeNull()
+    expect(durationProblem(d(18251, 'days'))).toBe('tooLong')
+    expect(durationProblem(d(18250, 'days'))).toBeNull()
     expect(durationProblem(d(2, 'days'), { max: 86400 })).toBe('tooLong')
   })
 })

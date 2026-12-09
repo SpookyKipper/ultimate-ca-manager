@@ -117,12 +117,12 @@ describe('duplicateCertificate', () => {
   it('drops anyExtendedKeyUsage and the CA bits, says a hybrid half and a protocol certificate', () => {
     const odd = duplicateCertificate({
       ...CERT, source: 'acme', hybrid_role: 'classical', key_type: 'Ed25519', key_algorithm: 'Ed25519', subject: 'O=Only',
-      valid_from: '2010-01-01T00:00:00Z', valid_to: '2030-01-01T00:00:00Z',
+      valid_from: '2010-01-01T00:00:00Z', valid_to: '2070-01-01T00:00:00Z',
       extensions: { key_usage: { usages: ['digitalSignature', 'keyCertSign'] },
         extended_key_usage: { usages: [{ name: 'anyExtendedKeyUsage', oid: '2.5.29.37.0' }] } },
     })
     expect(keys(odd.notes)).toEqual(expect.arrayContaining(['noCommonName', 'key', 'validity', 'caKeyUsage', 'anyEku', 'hybrid', 'protocol']))
-    expect(odd.initialData).toMatchObject({ key_usage: ['digitalSignature'], cert_type: 'custom', extra_ekus: [], validity_days: 3650 })
+    expect(odd.initialData).toMatchObject({ key_usage: ['digitalSignature'], cert_type: 'custom', extra_ekus: [], validity_days: 18250 })
     expect(odd.initialData).not.toHaveProperty('key_type')
   })
 

@@ -26,11 +26,11 @@ import re
 from typing import Optional
 
 MIN_VALIDITY_DAYS = 1
-# ~10 years. The CA/Browser Forum caps public TLS far lower (398 days), but an
+# ~50 years. The CA/Browser Forum caps public TLS far lower (398 days), but an
 # internal PKI routinely issues device and infrastructure certificates well
-# past that; beyond ten years the scheduler's date arithmetic is the next
+# past that; beyond fifty years the scheduler's date arithmetic is the next
 # thing to give way.
-MAX_VALIDITY_DAYS = 3650
+MAX_VALIDITY_DAYS = 18250
 
 _INTEGER_TEXT_RE = re.compile(r'^[+-]?\d+$')
 
@@ -65,7 +65,7 @@ def validity_days_in_range(value: int) -> bool:
 
 
 SECONDS_PER_DAY = 86400
-# A certificate shorter than a day is given in seconds (#477); the ceiling stays ten years
+# A certificate shorter than a day is given in seconds (#477); the ceiling stays fifty years
 MIN_VALIDITY_SECONDS = 60
 MAX_VALIDITY_SECONDS = MAX_VALIDITY_DAYS * SECONDS_PER_DAY
 # CA/Browser Forum BR 1.6.1 "Short-lived Subscriber Certificate", issued from 2026-03-15

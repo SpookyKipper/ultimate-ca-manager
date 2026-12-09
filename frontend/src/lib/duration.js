@@ -13,7 +13,7 @@ export const UNIT_SECONDS = { seconds: 1, minutes: 60, hours: 3600, days: 86400,
 export const DAY_SECONDS = 86400
 // Bounds of backend utils/validity.py
 export const MIN_DURATION_SECONDS = 60
-export const MAX_DURATION_SECONDS = 3650 * DAY_SECONDS
+export const MAX_DURATION_SECONDS = 18250 * DAY_SECONDS
 // Below two days the reminder and the remaining time are in hours and minutes
 export const HOURS_BELOW_SECONDS = 2 * DAY_SECONDS
 
@@ -47,7 +47,7 @@ export const daysView = (seconds) => Math.max(1, Math.ceil(Number(seconds) / DAY
 
 /**
  * What is wrong with a duration: 'invalid' (not a whole number above zero), 'tooShort' (under
- * 60 s), 'tooLong' (above *max* seconds, ten years by default), or null.
+ * 60 s), 'tooLong' (above *max* seconds, fifty years by default), or null.
  */
 export function durationProblem(value, { max = MAX_DURATION_SECONDS } = {}) {
   const seconds = durationSeconds(value)
@@ -106,7 +106,7 @@ export function durationOwnError(value, t) {
 }
 
 /** The words of any problem of a duration (unreadable, under 60 s, beyond *maxDays*), or ''. */
-export function durationErrorText(value, t, { maxDays = 3650 } = {}) {
+export function durationErrorText(value, t, { maxDays = 18250 } = {}) {
   const problem = durationProblem(value, { max: maxDays * 86400 })
   if (!problem) return ''
   return problem === 'tooLong' ? t('common.duration.tooLong', { max: maxDays }) : t(`common.duration.${problem}`)

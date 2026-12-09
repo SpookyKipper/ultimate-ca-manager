@@ -286,18 +286,18 @@ describe('IssueCertificateDialog', () => {
 
   it('renews a certificate longer than the bound of a typed duration when its duration is left as is', async () => {
     mocks.renew.mockResolvedValue({ data: { id: 12 } })
-    // 3 969 days: the server keeps an original duration it would refuse as a typed one
-    const certificate = { id: 12, cn: 'ad.example.com', valid_from: '2016-01-01T00:00:00Z', valid_to: '2026-11-13T00:00:00Z' }
+    // 18 579 days: the server keeps an original duration it would refuse as a typed one
+    const certificate = { id: 12, cn: 'ad.example.com', valid_from: '2016-01-01T00:00:00Z', valid_to: '2066-11-13T00:00:00Z' }
     renderDialog({ mode: 'renew', certificate, cas: undefined })
-    expect(screen.getByLabelText(LABEL.days).value).toBe('3969')
+    expect(screen.getByLabelText(LABEL.days).value).toBe('18579')
     await reviewAndIssue(mocks.renew)
     expect(mocks.renew).toHaveBeenCalledWith(12, {})
   })
 
   it('refuses a typed renewal duration beyond the bound, even under a longer original one', async () => {
-    const certificate = { id: 12, cn: 'ad.example.com', valid_from: '2016-01-01T00:00:00Z', valid_to: '2026-11-13T00:00:00Z' }
+    const certificate = { id: 12, cn: 'ad.example.com', valid_from: '2016-01-01T00:00:00Z', valid_to: '2066-11-13T00:00:00Z' }
     renderDialog({ mode: 'renew', certificate, cas: undefined })
-    type(LABEL.days, '3971')
+    type(LABEL.days, '18251')
     fireEvent.click(screen.getByRole('button', { name: new RegExp(`${P}toReview`) }))
     expect(await screen.findByText(`${P}validityTooLong`)).toBeTruthy()
     expect(screen.queryByTestId('issue-review')).toBeNull()

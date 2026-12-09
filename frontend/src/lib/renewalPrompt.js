@@ -2,7 +2,7 @@ import { durationWords } from './duration'
 
 // Bounds the renew route enforces (backend utils/validity.py)
 export const RENEW_MIN_DAYS = 1
-export const RENEW_MAX_DAYS = 3650
+export const RENEW_MAX_DAYS = 18250
 
 const DAY_MS = 86400000
 

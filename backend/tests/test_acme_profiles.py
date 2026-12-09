@@ -77,8 +77,8 @@ class TestProfileConfiguration:
             })))
             db.session.commit()
             profiles = acme_profiles.get_profiles()
-            # Validity capped at the global 3650-day maximum, digest rejected.
-            assert profiles['weird']['validity_days'] == 3650
+            # Validity capped at the global 18250-day maximum, digest rejected.
+            assert profiles['weird']['validity_days'] == 18250
             assert profiles['weird']['digest'] == 'sha256'
             assert profiles['negative']['validity_days'] == 90
             # Missing description falls back to the profile name.

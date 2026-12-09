@@ -724,7 +724,7 @@ class TestTsaSignerOneClickIssuance:
         from models import CA, db
 
         # Short-lived CA so its own expiry is the bound that fires, not the
-        # 3650-day issuance cap.
+        # 18250-day issuance cap.
         ca = create_ca(cn='One-Click TSA CA 5', validityYears=1)
         try:
             r = self._issue(auth_client, ca['id'], cn='ucm-oneclick-5',

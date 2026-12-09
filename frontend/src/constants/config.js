@@ -24,6 +24,6 @@ export const VALIDITY = {
   // Read by CSRsPage as the initial validity of a CSR signature request.
   // Matches the 365 hardcoded in IssueCertificateForm and OperationsPage.
   DEFAULT_DAYS: 365,
-  MAX_DAYS: 3650,
+  MAX_DAYS: 18250,
   TEMPLATE_DEFAULT_DAYS: 397,
 }

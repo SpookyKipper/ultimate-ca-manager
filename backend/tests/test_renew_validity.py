@@ -60,7 +60,7 @@ class TestRenewDuration:
         assert r.status_code == 200, r.get_json()
         assert 29 < _days_left(app, cert_id) <= 30.01
 
-    @pytest.mark.parametrize('bad', [0, -3, 3651, 'abc', True, 1.5])
+    @pytest.mark.parametrize('bad', [0, -3, 18251, 'abc', True, 1.5])
     def test_out_of_bounds_is_refused_before_renewing(self, app, auth_client, cert_30d, bad):
         _, cert_id = cert_30d
         before = _serial(app, cert_id)

@@ -431,7 +431,7 @@ class TestDuration:
 
     def test_bounded_by_the_shared_ceiling(self, app, ca, leaf):
         _install_ca_cert(app, ca['id'], not_before=_now() - timedelta(days=1),
-                         not_after=_now() + timedelta(days=30 * 365))
+                         not_after=_now() + timedelta(days=60 * 365))
         cid = leaf()
         _renew(app, cid, validity_days=MAX_VALIDITY_DAYS + 100)
         with app.app_context():
